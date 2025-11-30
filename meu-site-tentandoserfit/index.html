@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentando Ser Fit | A Maior Variedade de Creatinas</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00; /* Laranja Energético */
+            --primary-dark: #e65100;
+            --secondary: #1A1A1A; /* Preto Suave */
+            --accent: #4CAF50; /* Verde Sucesso/Dinheiro */
+            --light: #F4F4F4;
+            --white: #FFFFFF;
+            --danger: #dc3545; /* Vermelho para urgência */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--light); color: var(--secondary); overflow-x: hidden; }
+
+        /* --- Header --- */
+        header {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo { font-size: 1.3rem; font-weight: bold; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .cart-icon { cursor: pointer; position: relative; font-size: 1.2rem; }
+        .cart-count { 
+            position: absolute; top: -8px; right: -8px; 
+            background: var(--primary); color: white; 
+            border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; 
+        }
+
+        /* --- Hero Section & Timer --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1593095948071-474c5cc2989d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            min-height: 65vh;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; text-transform: uppercase; }
+        .hero p.subtitle { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+        
+        /* Timer Styles */
+        .timer-wrapper {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+            margin-bottom: 2rem;
+        }
+        .timer-title { text-transform: uppercase; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; color: var(--primary); }
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .time-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+
+        .btn-cta {
+            background: var(--primary); color: white; padding: 15px 35px; 
+            text-decoration: none; border-radius: 50px; font-weight: bold; 
+            transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+        .btn-cta:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+        /* --- Sections Generics --- */
+        section { padding: 4rem 5%; }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2rem; color: var(--secondary); text-transform: uppercase; position: relative; }
+        .section-title::after { content:''; display: block; width: 50px; height: 3px; background: var(--primary); margin: 10px auto 0; }
+
+        /* --- Grid de Produtos --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Aumentei levemente para caber titulos maiores */
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            position: relative;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        
+        .card img { width: 100%; height: 250px; object-fit: contain; padding: 20px; background-color: #fff; }
+        .card-body { padding: 1.5rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;}
+        .card-title { font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: bold; min-height: 50px; }
+        .card-brand { color: #888; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 5px; font-weight: bold; letter-spacing: 1px;}
+        .card-old-price { text-decoration: line-through; color: #bbb; font-size: 0.9rem; margin-top: auto; }
+        .card-price { color: var(--accent); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; display: block; }
+        
+        .badge-combo {
+            position: absolute; top: 10px; left: 10px;
+            background: var(--primary); color: white;
+            padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .btn-add {
+            background: var(--secondary); color: white; border: none;
+            padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%;
+            transition: 0.2s; font-weight: bold;
+        }
+        .btn-add:hover { background: var(--primary); }
+
+        /* --- Social Proof --- */
+        .testimonials { background: var(--white); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .testimonial-card {
+            background: var(--light); padding: 2rem; border-radius: 15px;
+            position: relative; border-left: 4px solid var(--primary);
+        }
+        .testimonial-text { font-style: italic; color: #555; }
+        .testimonial-author { font-weight: bold; margin-top: 1.5rem; display: flex; align-items: center; gap: 10px; color: var(--secondary); }
+        .stars { color: #FFD700; margin-right: 5px; }
+
+        /* --- Notificação (Balão) --- */
+        #notification-area { position: fixed; bottom: 20px; left: 20px; z-index: 2000; }
+        .toast {
+            background: var(--secondary); color: white; padding: 15px 25px;
+            border-radius: 50px; margin-top: 10px; display: flex; align-items: center; gap: 15px;
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+        @keyframes slideIn { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        /* --- Modal Carrinho & Checkout --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: flex-start; z-index: 3000;
+            padding-top: 5vh;
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background: white; width: 95%; max-width: 550px; max-height: 90vh;
+            border-radius: 15px; overflow-y: auto; padding: 2rem; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; color: #999; transition: 0.2s; }
+        .close-modal:hover { color: var(--danger); }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.9rem; color: var(--secondary); }
+        .form-group input, .form-group select { 
+            width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 8px; 
+            transition: 0.3s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        
+        .cart-items { border-bottom: 2px solid #eee; margin-bottom: 1.5rem; padding-bottom: 1rem; max-height: 250px; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem; padding: 10px; background: #f9f9f9; border-radius: 8px; }
+        
+        .coupon-area { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+        .total-price { font-size: 1.6rem; font-weight: 800; text-align: right; color: var(--secondary); margin-bottom: 1.5rem; }
+        .total-price span { color: var(--accent); }
+
+        /* --- Footer Novo --- */
+        footer {
+            background: var(--secondary);
+            color: #aaa;
+            padding: 4rem 5% 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-col h4::after { content:''; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--primary); }
+
+        .contact-info p {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+        }
+        .contact-info i { color: var(--primary); }
+
+        .payment-methods-imgs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .payment-icon-img {
+            height: 35px;
+            background: white;
+            padding: 2px;
+            border-radius: 4px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .countdown-container { gap: 10px; }
+            .time-value { font-size: 2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-dumbbell" style="color: var(--primary);"></i> Tentando Ser Fit</div>
+        <div class="cart-icon" onclick="openModal()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Foco na Creatina!</h1>
+        <p class="subtitle">As melhores marcas do mercado para sua explosão muscular.</p>
+
+        <div class="timer-wrapper">
+            <div class="timer-title"><i class="fas fa-clock"></i> A oferta do dia encerra em:</div>
+            <div class="countdown-container" id="countdown">
+                <div class="time-unit">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div style="font-size: 2rem; margin-top: -5px;">:</div>
+                <div class="time-unit">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Min</span>
+                </div>
+                <div style="font-size: 2rem; margin-top: -5px;">:</div>
+                <div class="time-unit">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Seg</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-cta" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-angle-double-down" style="margin-right: 8px;"></i> Ver Catálogo
+        </button>
+    </div>
+
+    <section id="produtos">
+        <h2 class="section-title">Nossas Creatinas</h2>
+        <div class="products-grid">
+            
+            <div class="card">
+                <span class="badge-combo" style="background:#444;">NOVIDADE</span>
+                <img src="https://placehold.co/400x400/111/4CAF50?text=Monster+Labz%0A150g" alt="Monster 150">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">Monster Labz</div>
+                        <div class="card-title">Creatina Monohidratada 150g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 69,90</p>
+                        <span class="card-price">R$ 49,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Monster Labz 150g', 49.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge-combo" style="background:#444;">ECONÔMICA</span>
+                <img src="https://placehold.co/400x400/111/4CAF50?text=Monster+Labz%0A300g" alt="Monster 300">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">Monster Labz</div>
+                        <div class="card-title">Creatina Monohidratada 300g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 119,90</p>
+                        <span class="card-price">R$ 89,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Monster Labz 300g', 89.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://placehold.co/400x400/eee/B71C1C?text=Integralmedica%0A150g" alt="Integral 150">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">IntegralMédica</div>
+                        <div class="card-title">Creatina Hardcore 150g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 79,90</p>
+                        <span class="card-price">R$ 59,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Integral Hardcore 150g', 59.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge-combo">MAIS VENDIDA</span>
+                <img src="https://placehold.co/400x400/eee/B71C1C?text=Integralmedica%0A300g" alt="Integral 300">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">IntegralMédica</div>
+                        <div class="card-title">Creatina Hardcore 300g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 139,90</p>
+                        <span class="card-price">R$ 109,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Integral Hardcore 300g', 109.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://placehold.co/400x400/0D47A1/fff?text=Max+Titanium%0A150g" alt="Max 150">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">Max Titanium</div>
+                        <div class="card-title">Creatina Creatine Up 150g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 75,90</p>
+                        <span class="card-price">R$ 55,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Max Titanium 150g', 55.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://placehold.co/400x400/0D47A1/fff?text=Max+Titanium%0A300g" alt="Max 300">
+                <div class="card-body">
+                    <div>
+                        <div class="card-brand">Max Titanium</div>
+                        <div class="card-title">Creatina Creatine Up 300g</div>
+                    </div>
+                    <div>
+                        <p class="card-old-price">R$ 129,90</p>
+                        <span class="card-price">R$ 99,90</span>
+                        <button class="btn-add" onclick="addToCart('Creatina Max Titanium 300g', 99.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section style="background: linear-gradient(to bottom, #fff, var(--light));">
+        <h2 class="section-title">Combos Especiais</h2>
+        <div class="products-grid">
+            <div class="card">
+                <span class="badge-combo"><i class="fas fa-fire"></i> HARDCORE</span>
+                <img src="https://placehold.co/400x300/FF6B00/white?text=Combo+Integral" alt="Combo 1">
+                <div class="card-body">
+                    <div>
+                        <div class="card-title">Combo Força Total</div>
+                        <p style="font-size:0.9rem; color:#666;">2x Creatina Integral 300g</p>
+                    </div>
+                    <div>
+                        <p class="card-old-price">De R$ 219,80 Por</p>
+                        <span class="card-price" style="color: var(--primary);">R$ 199,90</span>
+                        <button class="btn-add" style="background: var(--primary);" onclick="addToCart('Combo Força Total (2x Integral 300g)', 199.90)">Garantir Combo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <span class="badge-combo"><i class="fas fa-percent"></i> DESCONTO</span>
+                <img src="https://placehold.co/400x300/0D47A1/white?text=Combo+Max" alt="Combo 2">
+                <div class="card-body">
+                    <div>
+                        <div class="card-title">Kit Max Performance</div>
+                        <p style="font-size:0.9rem; color:#666;">3x Creatina Max 150g</p>
+                    </div>
+                    <div>
+                        <p class="card-old-price">De R$ 167,70 Por</p>
+                        <span class="card-price" style="color: var(--primary);">R$ 149,90</span>
+                        <button class="btn-add" style="background: var(--primary);" onclick="addToCart('Kit Max Performance (3x 150g)', 149.90)">Garantir Combo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Quem compra, recomenda</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Comprei a Creatina da Monster Labz e chegou super rápido. A loja é confiável e o atendimento no zap foi 10."</p>
+                <span class="testimonial-author"><i class="fas fa-user-circle fa-2x"></i> <div>Carlos M.<br><span class="stars">★★★★★</span></div></span>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Gosto muito da IntegralMédica e aqui o preço estava imbatível com o cupom FIT10. Recomendo."</p>
+                <span class="testimonial-author"><i class="fas fa-user-circle fa-2x"></i> <div>Julia S.<br><span class="stars">★★★★★</span></div></span>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"O pagamento via Pix funciona certinho e o desconto compensa. A Max Titanium de 300g dura bastante."</p>
+                <span class="testimonial-author"><i class="fas fa-user-circle fa-2x"></i> <div>Roberto F.<br><span class="stars">★★★★★</span></div></span>
+            </div>
+        </div>
+    </section>
+
+    <div id="notification-area"></div>
+
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-shopping-cart" style="color: var(--primary);"></i> Seu Carrinho</h2>
+            <p style="margin-bottom: 20px; color: #666;">Revise seus itens e finalize o pedido pelo WhatsApp.</p>
+            
+            <div class="cart-items" id="cart-items-container">
+                <p>Seu carrinho está vazio.</p>
+            </div>
+
+            <div class="coupon-area">
+                <input type="text" id="coupon-code" placeholder="Digite seu cupom aqui">
+                <button class="btn-add" style="width: auto; padding: 0 25px;" onclick="applyCoupon()">Aplicar</button>
+            </div>
+            
+            <div class="total-price" id="total-display">Total: <span>R$ 0,00</span></div>
+
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> Preencha os dados abaixo para gerar o link do seu pedido.
+            </div>
+
+            <form id="checkout-form" onsubmit="finalizeOrder(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nome Completo*</label>
+                    <input type="text" id="name" required placeholder="Ex: João da Silva">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> WhatsApp (com DDD)*</label>
+                    <input type="tel" id="phone" placeholder="Ex: 11999999999" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Endereço de Entrega*</label>
+                    <input type="text" id="address" placeholder="Rua, Número, Bairro, Cidade, CEP" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> Forma de Pagamento Preferida*</label>
+                    <select id="payment" required>
+                        <option value="">Selecione...</option>
+                        <option value="Pix (5% OFF)">Pix (5% de Desconto)</option>
+                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                        <option value="Cartão de Débito">Cartão de Débito</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-cta" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2rem;">
+                    <i class="fab fa-whatsapp fa-lg"></i> Finalizar Pedido Agora
+                </button>
+                <p style="text-align: center; margin-top: 10px; font-size: 0.8rem; color: #777;"><i class="fas fa-lock"></i> Seus dados estão seguros. Você será redirecionado para o WhatsApp da loja.</p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;"><i class="fas fa-dumbbell" style="color: var(--primary);"></i> TENTANDO SER FIT</div>
+                <p>Sua loja parceira na busca pela melhor versão de si mesmo. Suplementos originais e preço justo.</p>
+            </div>
+            <div class="footer-col contact-info">
+                <h4>Atendimento</h4>
+                <p><i class="fab fa-whatsapp fa-lg"></i> (11) 99999-9999 (Seg a Sex, 9h-18h)</p>
+                <p><i class="far fa-envelope fa-lg"></i> contato@tentandoserfit.com.br</p>
+            </div>
+            <div class="footer-col">
+                <h4>Pagamento Seguro</h4>
+                <p>Aceitamos as principais bandeiras e Pix com desconto.</p>
+                <div class="payment-methods-imgs">
+                    <img src="https://cdn.icon-icons.com/icons2/2699/PNG/512/pix_logo_icon_169696.png" alt="Pix" class="payment-icon-img">
+                    <img src="https://cdn.icon-icons.com/icons2/1186/PNG/512/1490135018-visa_82256.png" alt="Visa" class="payment-icon-img">
+                    <img src="https://cdn.icon-icons.com/icons2/1186/PNG/512/1490135020-mastercard_82253.png" alt="Mastercard" class="payment-icon-img">
+                    <img src="https://cdn.icon-icons.com/icons2/1259/PNG/512/1495815224-jd15_84586.png" alt="Amex" class="payment-icon-img">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Elo_logo.png/640px-Elo_logo.png" alt="Elo" class="payment-icon-img" style="height: 25px; align-self: center;">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Tentando Ser Fit. Todos os direitos reservados.</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">As imagens dos produtos são meramente ilustrativas.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let discount = 0;
+        
+        // --- Timer de Escassez ---
+        function startDailyTimer() {
+            const now = new Date();
+            const endTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59).getTime();
+
+            const timerInterval = setInterval(function() {
+                const currentTime = new Date().getTime();
+                const distance = endTime - currentTime;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("countdown").innerHTML = "<div style='font-size: 1.5rem; font-weight:bold; color: var(--primary)'>OFERTA ENCERRADA!</div>";
+                    return;
+                }
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }, 1000);
+        }
+
+        window.onload = startDailyTimer;
+
+
+        // --- Funções do Carrinho ---
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartCount();
+            showNotification(<b>${name}</b> foi adicionado ao carrinho!);
+        }
+
+        function updateCartCount() {
+            const countElement = document.getElementById('cart-count');
+            countElement.innerText = cart.length;
+            countElement.style.transform = 'scale(1.2)';
+            setTimeout(() => { countElement.style.transform = 'scale(1)'; }, 200);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            if(cart.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;"><i class="fas fa-shopping-basket fa-2x"></i><p style="margin-top:10px;">Seu carrinho está vazio.</p></div>';
+                updateTotal(0);
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div style="display:flex; align-items:center; gap: 10px;">
+                            <i class="fas fa-tag" style="color: var(--primary);"></i>
+                            <strong>${item.name}</strong>
+                        </div>
+                        <div style="display:flex; align-items:center; gap: 15px;">
+                            <span>R$ ${item.price.toFixed(2)}</span>
+                            <i class="fas fa-trash-alt" title="Remover item" style="color:#dc3545; cursor:pointer; font-size: 0.9rem;" onclick="removeFromCart(${index})"></i>
+                        </div>
+                    </div>
+                `;
+            });
+
+            updateTotal(total);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            updateCartCount();
+             showNotification("Item removido.", "#dc3545");
+        }
+
+        function updateTotal(subtotal) {
+            let finalTotal = subtotal;
+            const totalDisplay = document.getElementById('total-display');
+            
+            if (discount > 0 && subtotal > 0) {
+                finalTotal = subtotal * (1 - discount);
+                const discountValue = subtotal - finalTotal;
+                totalDisplay.innerHTML = `
+                    <div style="font-size: 0.9rem; color: #666; font-weight: normal;">Subtotal: R$ ${subtotal.toFixed(2)}</div>
+                    <div style="font-size: 0.9rem; color: var(--accent); font-weight: normal;">Desconto: - R$ ${discountValue.toFixed(2)}</div>
+                    Total: <span>R$ ${finalTotal.toFixed(2)}</span>`;
+            } else {
+                totalDisplay.innerHTML = Total: <span>R$ ${finalTotal.toFixed(2)}</span>;
+            }
+        }
+
+        // --- Cupom ---
+        function applyCoupon() {
+            const codeInput = document.getElementById('coupon-code');
+            const code = codeInput.value.toUpperCase().trim();
+            
+            if (cart.length === 0) {
+                 showNotification('Adicione itens antes de aplicar cupom.', '#dc3545');
+                 return;
+            }
+
+            if(code === 'FIT10') {
+                if(discount > 0) {
+                     showNotification('Cupom já aplicado!', 'var(--primary)');
+                     return;
+                }
+                discount = 0.10; 
+                showNotification('Cupom <b>FIT10</b> aplicado! 10% OFF.', 'var(--accent)');
+                codeInput.style.borderColor = 'var(--accent)';
+                renderCart();
+            } else {
+                showNotification('Cupom inválido ou expirado.', '#dc3545');
+                codeInput.value = '';
+                codeInput.focus();
+            }
+        }
+
+        // --- Notificações ---
+        function showNotification(message, color = 'var(--secondary)') {
+            const area = document.getElementById('notification-area');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.background = color;
+            let icon = '<i class="fas fa-check-circle"></i>';
+            if (color === '#dc3545') icon = '<i class="fas fa-times-circle"></i>';
+            if (color === 'var(--accent)') icon = '<i class="fas fa-gift"></i>';
+
+            toast.innerHTML = ${icon} <span>${message}</span>;
+            
+            area.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-120%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // --- Modal ---
+        function openModal() {
+            renderCart();
+            const modal = document.getElementById('cartModal');
+            modal.style.display = 'flex';
+            modal.querySelector('.modal-content').style.opacity = '0';
+            modal.querySelector('.modal-content').style.transform = 'translateY(-20px)';
+            setTimeout(() => {
+                 modal.querySelector('.modal-content').style.transition = '0.3s all ease-out';
+                 modal.querySelector('.modal-content').style.opacity = '1';
+                 modal.querySelector('.modal-content').style.transform = 'translateY(0)';
+            }, 10);
+        }
+
+        function closeModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- WhatsApp Logic ---
+        function finalizeOrder(e) {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                showNotification("Seu carrinho está vazio!", "#dc3545");
+                return;
+            }
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const payment = document.getElementById('payment').value;
+            
+            let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            let finalTotal = discount > 0 ? subtotal * (1 - discount) : subtotal;
+
+            let msg = 🏋️ *NOVO PEDIDO - TENTANDO SER FIT* 🏋️%0A%0A;
+            msg += 👤 *Cliente:* ${name}%0A;
+            msg += 📱 *WhatsApp:* ${phone}%0A;
+            msg += 📍 *Endereço:* ${address}%0A;
+            msg += 💳 *Pagamento:* ${payment}%0A%0A;
+            msg += 🛒 *RESUMO DO PEDIDO:*%0A;
+            msg += --------------------------------%0A;
+            
+            cart.forEach(item => {
+                msg += ▪️ 1x ${item.name} | R$ ${item.price.toFixed(2)}%0A;
+            });
+
+            msg += --------------------------------%0A;
+            if(discount > 0) {
+                 msg += 🎟️ *Cupom aplicado:* FIT10 (10% OFF)%0A;
+            }
+            msg += 💰 *VALOR TOTAL: R$ ${finalTotal.toFixed(2)}*;
+            msg += %0A%0AAguardo a confirmação e link de pagamento!;
+
+            // === ATENÇÃO: Substitua pelo seu número real ===
+            const whatsappNumber = "5511971526783"; 
+            
+            const url = https://wa.me/${whatsappNumber}?text=${msg};
+            
+            window.open(url, '_blank');
+            
+            cart = [];
+            discount = 0;
+            updateCartCount();
+            closeModal();
+            document.getElementById('checkout-form').reset();
+            document.getElementById('coupon-code').value = '';
+             document.getElementById('coupon-code').style.borderColor = '#eee';
+            showNotification("Pedido enviado! Verifique seu WhatsApp.", "var(--accent)");
+        }
+    </script>
+</body>
+</html>
